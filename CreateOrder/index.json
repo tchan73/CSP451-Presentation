@@ -1,0 +1,25 @@
+module.exports = async function (context, req) {
+
+    const order = req.body;
+
+    if (!order) {
+        context.res = {
+            status: 400,
+            body: "Order is required"
+        };
+        return;
+    }
+
+    order.pk = "order";
+    order.status = "queued";
+
+    context.bindings.outputSbMsg = order;
+
+    context.res = {
+        status: 202,
+        body: {
+            message: "Order queued successfully",
+            orderId: order.id
+        }
+    };
+};
